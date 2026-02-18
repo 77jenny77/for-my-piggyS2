@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>훈종아 눌러죠바 💘</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:"Noto Sans KR", sans-serif;
+  background:linear-gradient(135deg,#ffd1dc,#ffe8f5);
+  transition:.5s;
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  background:#fff;
+  border-radius:30px;
+  padding:40px 25px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(255,105,180,.35);
+  animation:bounce 2.5s infinite ease-in-out;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+h1{
+  font-size:20px;
+  line-height:1.6;
+  margin-bottom:30px;
+}
+
+.btn-container{
+  position:relative;
+  width:260px;
+  height:80px;
+  margin:0 auto;
+}
+
+button{
+  position:absolute;
+  width:120px;
+  height:50px;
+  border:none;
+  border-radius:50px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.yes{
+  left:0;
+  background:#ff4d88;
+  color:#fff;
+  box-shadow:0 6px 15px rgba(255,77,136,.4);
+}
+
+.no{
+  left:140px;
+  background:#eee;
+}
+
+.result{
+  margin-top:25px;
+  font-size:22px;
+  font-weight:700;
+  color:#ff2e63;
+  display:none;
+  animation:pop .4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.5);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.heart{
+  position:fixed;
+  font-size:24px;
+  pointer-events:none;
+  animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-400px);opacity:0;}
+}
+
+.shake{
+  animation:shake .3s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="question">
+    🥺 스키장은 못갔어도 나랑 데이트 해줄꺼지?
+  </h1>
+
+  <div class="btn-container">
+    <button class="yes" id="yesBtn">당연하지 💕</button>
+    <button class="no" id="noBtn">아니 😗</button>
+  </div>
+
+  <div class="result" id="result">
+    ❤️ 데이트 확정!! ❤️
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+const question = document.getElementById("question");
+
+let noScale = 1;
+let yesScale = 1;
+let noClick = 0;
+
+const messages = [
+  "😗 진짜 아니야?",
+  "🥺 다시 생각해봐...",
+  "😢 나 상처받는다?",
+  "😤 삐질거야??",
+  "😭 나 울어??",
+  "😈 도망가봤자야"
+];
+
+function moveNo(){
+  noClick++;
+
+  if(noClick < messages.length){
+    question.innerHTML = messages[noClick];
+  }else{
+    question.innerHTML = "💘 결국 Yes 누를거잖아~";
+  }
+
+  noScale -= 0.15;
+  yesScale += 0.15;
+
+  if(noScale > 0.2){
+    noBtn.style.transform = `scale(${noScale})`;
+  }
+
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  noBtn.style.left = Math.random()*200 + "px";
+  noBtn.style.top = Math.random()*30 + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", (e)=>{
+  e.preventDefault();
+  moveNo();
+});
+
+yesBtn.addEventListener("click", ()=>{
+  document.body.style.background =
+    "linear-gradient(135deg,#ff8fb1,#ffc2e2)";
+  result.style.display="block";
+  document.body.classList.add("shake");
+  setTimeout(()=>document.body.classList.remove("shake"),300);
+  createHearts(50);
+});
+
+function createHearts(num){
+  for(let i=0;i<num;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.textContent="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=window.innerHeight+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
