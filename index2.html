@@ -3,26 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>훈종아 눌러죠바 💘</title>
+<title>훈종아 눌러죠바</title>
 
 <style>
 *{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+
 body{
   margin:0;
-  height:100vh;
+  min-height:100vh;
   display:flex;
   justify-content:center;
   align-items:center;
+  padding:24px;
   overflow:hidden;
-  font-family:"Noto Sans KR", sans-serif;
-  background:linear-gradient(135deg,#ffd1dc,#ffe8f5);
-  transition:.5s;
+
+  /* 01.jpg 유지 */
+  background-image:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("01.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:background-image .6s ease;
+
+  font-family:system-ui, -apple-system, "Noto Sans KR", sans-serif;
 }
 
 .card{
-  width:90%;
+  width:100%;
   max-width:420px;
-  background:#fff;
+  background:rgba(255,255,255,.95);
   border-radius:30px;
   padding:40px 25px;
   text-align:center;
@@ -32,13 +43,14 @@ body{
 
 @keyframes bounce{
   0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-12px);}
+  50%{transform:translateY(-10px);}
 }
 
 h1{
   font-size:20px;
   line-height:1.6;
-  margin-bottom:30px;
+  margin-bottom:28px;
+  color:#222;
 }
 
 .btn-container{
@@ -120,8 +132,8 @@ button{
   </h1>
 
   <div class="btn-container">
-    <button class="yes" id="yesBtn">당연하지 💕</button>
-    <button class="no" id="noBtn">아니 😗</button>
+    <button class="yes" id="yesBtn">해줄게 💕</button>
+    <button class="no" id="noBtn">몰라 😗</button>
   </div>
 
   <div class="result" id="result">
@@ -140,12 +152,12 @@ let yesScale = 1;
 let noClick = 0;
 
 const messages = [
-  "😗 진짜 아니야?",
+  "😗 진짜 몰라?",
   "🥺 다시 생각해봐...",
-  "😢 나 상처받는다?",
-  "😤 삐질거야??",
-  "😭 나 울어??",
-  "😈 도망가봤자야"
+  "😢 나 삐진다?",
+  "😤 후회할텐데??",
+  "😭 나 운다??",
+  "😈 결국 해줄거잖아~"
 ];
 
 function moveNo(){
@@ -154,7 +166,7 @@ function moveNo(){
   if(noClick < messages.length){
     question.innerHTML = messages[noClick];
   }else{
-    question.innerHTML = "💘 결국 Yes 누를거잖아~";
+    question.innerHTML = "💘 이제 도망 못가~";
   }
 
   noScale -= 0.15;
@@ -177,11 +189,15 @@ noBtn.addEventListener("click", (e)=>{
 });
 
 yesBtn.addEventListener("click", ()=>{
-  document.body.style.background =
-    "linear-gradient(135deg,#ff8fb1,#ffc2e2)";
+  /* 02.jpg로 전환 */
+  document.body.style.backgroundImage =
+    'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("02.jpg")';
+
   result.style.display="block";
+
   document.body.classList.add("shake");
   setTimeout(()=>document.body.classList.remove("shake"),300);
+
   createHearts(50);
 });
 
